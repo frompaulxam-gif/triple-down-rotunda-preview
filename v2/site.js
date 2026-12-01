@@ -64,7 +64,7 @@
       try{
         await fetchNonce();
         attemptId=String(nonce).split('.')[1]||'';
-        const payload={formVersion:2,name,email,message,phone:data.get('phone')||'',businessType:data.get('businessType'),stage:data.get('stage'),business:String(data.get('business')||'').trim(),profile:String(data.get('profile')||'').trim(),services:data.getAll('services'),timing:String(data.get('timing')||'').trim(),budget:String(data.get('budget')||'').trim(),website:String(data.get('website_confirm')||''),nonce};
+        const payload={formVersion:2,name,email,message,phone:data.get('phone')||'',businessType:data.get('businessType'),stage:data.get('stage'),business:String(data.get('business')||'').trim(),profile:String(data.get('profile')||'').trim(),services:data.getAll('services'),timing:String(data.get('timing')||'').trim(),budget:String(data.get('budget')||'').trim(),referral:String(data.get('referral')||''),website:String(data.get('website_confirm')||''),nonce};
         attempted=true;
         const {response,result}=await requestJson(new URL('/enquiry',endpoint),{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',body:JSON.stringify(payload)},30000);
         if(!response.ok||result?.ok!==true||result.id!==attemptId){
@@ -72,6 +72,9 @@
           uncertain=true;showErrors({},`We could not confirm delivery. Please email ${config.email} and mention that you tried the form. Reference: ${attemptId}. Avoid resending until the result is checked.`);return;
         }
         completed=true;
+        if (typeof document.dispatchEvent === 'function') {
+          document.dispatchEvent(new Event('tdg-enquiry-confirmed'));
+        }
         let receiptSaved=false;try{sessionStorage.setItem('tdg-enquiry-receipt',JSON.stringify({id:result.id,time:Date.now()}));receiptSaved=true;}catch{}
         const received="Thanks, I've got it. I read every enquiry myself and will come back to you within two working days.";
         if(receiptSaved){try{location.assign(config.thanks);}catch{status.textContent=received;}}

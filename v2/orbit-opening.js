@@ -72,10 +72,22 @@
     reel.removeAttribute('tabindex');
     reel.removeAttribute('aria-hidden');
   }
+  // Let the mobile poster and gallery paint before transferring a looping film.
+  const smallScreen = matchMedia('(max-width: 800px)').matches;
+  let filmReady = !smallScreen;
+  if (smallScreen) {
+    const allowFilm = () => {
+      const ready = () => { filmReady = true; syncPlayback(); };
+      if ('requestIdleCallback' in window) window.requestIdleCallback(ready, {timeout: 2500});
+      else setTimeout(ready, 150);
+    };
+    if (document.readyState === 'complete') allowFilm();
+    else window.addEventListener('load', allowFilm, {once: true});
+  }
   function syncPlayback() {
-    const play = !entering && visible && !document.hidden && !reduced.matches && !connection?.saveData;
+    const play = filmReady && !entering && visible && !document.hidden && !reduced.matches && !connection?.saveData;
     if (!play) { film.pause(); return; }
-    if (!film.hasAttribute('src')) film.src = film.dataset.film;
+    if (!film.hasAttribute('src')) film.src = matchMedia('(max-width: 800px)').matches ? film.dataset.mobileFilm : film.dataset.film;
     film.play().catch(() => {}); // The poster stays visible if autoplay is blocked.
   }
   film.addEventListener('playing', () => reel.classList.add('is-playing'));
