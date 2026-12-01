@@ -10,7 +10,6 @@
   padding-inline: clamp(8px, 3vw, 50px);
   box-sizing: border-box;
 }
-.home-track-record .reel-caption { margin: 0; padding-top: clamp(22px, 3vw, 42px); }
 .home-track-record + .page-wrap { padding-top: 0; }
 
 #home-proof {
