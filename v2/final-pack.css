@@ -58,3 +58,11 @@
 @media(max-width:760px){.pack-section,.pack-page-head{grid-template-columns:1fr;gap:24px}.pack-page-head>img{height:auto;aspect-ratio:16/9}.pack-ways{grid-template-columns:1fr}#audiences{grid-template-columns:1fr;gap:25px}#audiences .pack-door h2{font-size:36px}.pack-door{padding-top:14px}.pack-door p{margin:8px 0}.pack-door small{margin-bottom:8px}.pack-proof-cards{grid-template-columns:1fr}.pack-proof-card{display:grid;grid-template-columns:minmax(82px,30%) 1fr;gap:15px}.pack-proof-card h3{margin:0 0 5px}.pack-quote{margin:20px 0}.pack-actions{gap:12px 16px}.home-figure-label{overflow-wrap:break-word}.pack-section{padding-block:38px}}
 .pack-body>.pack-actions{margin-top:36px}.a-cta .pack-actions{flex-shrink:0}.a-cta .pack-actions .text-link{color:inherit}.a-cta-inner .pack-actions{justify-content:flex-end}
 @media(max-width:700px){.a-cta-inner .pack-actions{justify-content:flex-start;flex-wrap:wrap}}
+
+#brands-nico-has-built .logo-cycle img {
+  filter: brightness(0);
+}
+#brands-nico-has-built .logo-cycle .brand-wang-records {
+  filter: invert(1);
+  mix-blend-mode: multiply;
+}
